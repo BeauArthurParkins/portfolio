@@ -593,7 +593,7 @@
         <ul class="features">
           <li><b>Six tribes.</b> Mirror, Forgiver, Grudge, Saint, Cheat and Coin, each with its own colour, shape and rule for when to trust.</li>
           <li><b>Real game theory.</b> Both cooperating earns <code>+2</code> each, but cheating someone who trusts you earns <code>+3</code> and leaves them on <code>−1</code>.</li>
-          <li><b>Surprising results.</b> Cheats win when nobody meets twice, Mirror wins long games, and Forgiver beats Mirror when mistakes happen.</li>
+          <li><b>Surprising results.</b> In test runs, Cheats won when each meeting was a single round, Grudge and Forgiver led the longer classic game, and Forgiver beat Mirror when mistakes happened.</li>
           <li><b>Six experiments.</b> Change rounds, mistakes and rewards, or find the knife edge where the winner changes from run to run.</li>
         </ul>
         <div class="contact-row">
@@ -672,13 +672,10 @@
           <li><time class="ph">[Year]</time><div class="body"><h3 class="ph">[Next placement]</h3><p class="ph">[Planned work experience, ideally in science, engineering or tech.]</p><span class="tag upcoming">Planned</span></div></li>
         </ol>
         <h3 class="sub-h">Coding</h3>
-        <div class="skill-row"><span class="skill-label">Using now</span><ul class="chips"><li>JavaScript</li><li>HTML &amp; CSS</li><li>Three.js / WebGL</li></ul></div>
-        <div class="skill-row"><span class="skill-label">Learning next</span><ul class="chips"><li class="next">C#</li><li class="next">Lua</li></ul></div>
+        <div class="skill-row"><span class="skill-label">Want to learn</span><ul class="chips"><li class="next">C#</li><li class="next">JavaScript</li><li class="next">Lua</li></ul></div>
         <p class="note">C# is the language behind the Unity game engine, and Lua is used for Roblox games and lots of game mods.</p>
         <h3 class="sub-h">Other skills</h3>
-        <ul class="chips">
-          <li>Research &amp; science writing</li><li>Simulation design</li><li>Game design</li><li>Running a YouTube channel</li><li>Independent learning</li>
-        </ul>
+        <p class="ph">[Skills you're confident talking about, in your own words.]</p>
         <dl class="catalog">
           <dt>Object</dt><dd>Circuit-lit world (imagined)</dd>
         </dl>
@@ -800,8 +797,8 @@
     const when = $('iss-when'), tip = $('iss-tip'), nowLine = $('iss-now');
     // Backup orbit (TLE) for when live data can't be fetched, e.g. on the claude.ai copy. Accurate for about 10 days.
     const BACKUP_TLE = [
-      '1 25544U 98067A   26328.88031538  .00004718  00000+0  91905-4 0  9994',
-      '2 25544  51.6319 224.8621 0007433  61.9046 298.2693 15.49577477596662'
+      '1 25544U 98067A   26333.91047677  .00004590  00000+0  89404-4 0  9994',
+      '2 25544  51.6309 199.9514 0007436  78.8818 281.3006 15.49655675597446'
     ];
     const SOURCES = [
       ['https://api.wheretheiss.at/v1/satellites/25544/tles?format=text', t => t.trim().split('\n').slice(-2)],
@@ -915,34 +912,30 @@
   {
     const $ = id => document.getElementById(id);
     const tz = { timeZone: 'Europe/London' };
-    const SNAP_DATE = '26 Nov 2026';
+    const SNAP_DATE = '30 Nov 2026';
     let usedSnapshot = false;
 
     // Snapshots for when live data can't be fetched (the claude.ai copy blocks outside requests).
     const SNAP_LAUNCHES = [
-      ['Electron | Night Owls Never Sleep (StriX Launch 14)', '2026-11-27T00:05:00Z', 'MIN', 'Go', 'Rocket Lab', 'Mahia Peninsula, New Zealand'],
-      ['Long March 6A | Unknown Payload', '2026-11-27T13:00:00Z', 'HR', 'Go', 'CASC', 'Taiyuan, China'],
-      ['Long March 6C | Unknown Payload', '2026-11-29T03:50:00Z', 'HR', 'Go', 'CASC', 'Taiyuan, China'],
-      ['Falcon 9 Block 5 | USSF-380', '2026-11-29T04:39:00Z', 'MIN', 'Go', 'SpaceX', 'Vandenberg SFB, USA'],
-      ['Falcon 9 Block 5 | Cygnus CRS-2 NG-25', '2026-11-29T15:47:00Z', 'MIN', 'Go', 'SpaceX', 'Cape Canaveral SFS, USA'],
-      ['Mir | Demo Flight', '2026-11-30T00:00:00Z', 'M', 'TBD', 'ADD', 'Sea Launch'],
       ['Kinetica 1 | Unknown Payload', '2026-12-01T01:45:00Z', 'HR', 'Go', 'CAS Space', 'Haiyang Oriental Spaceport'],
-      ['Kuaizhou 11 | Unknown Payload', '2026-12-01T08:00:00Z', 'HR', 'TBC', 'ExPace', 'Jiuquan, China'],
+      ['Kuaizhou 11 | Unknown Payload', '2026-12-02T11:55:00Z', 'HR', 'Go', 'ExPace', 'Jiuquan, China'],
       ['Falcon 9 Block 5 | NROL-132', '2026-12-02T20:30:00Z', 'MIN', 'TBC', 'SpaceX', 'Vandenberg SFB, USA'],
-      ['Falcon 9 Block 5 | CHORUS', '2026-12-04T12:55:00Z', 'MIN', 'Go', 'SpaceX', 'Cape Canaveral SFS, USA']
+      ['Falcon 9 Block 5 | CHORUS', '2026-12-04T12:55:00Z', 'MIN', 'Go', 'SpaceX', 'Cape Canaveral SFS, USA'],
+      ['Long March 12 | SatNet LEO Group TBD?', '2026-12-10T07:00:00Z', 'HR', 'TBC', 'CASC', 'Wenchang, China'],
+      ['Ariane 62 | Metop-SG B1', '2026-12-18T00:36:00Z', 'MIN', 'Go', 'Arianespace', 'Guiana Space Centre, French Guiana']
     ];
     const SNAP_APOD = {
-      title: 'Eye in the Sky: The Milky Way over Lençóis', date: '2026-11-26T05:05:00Z',
-      link: 'https://science.nasa.gov/image-article/apod-2026-november-26-eye-in-the-sky-the-milky-way-over-lencois/',
-      img: 'https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/Milky_Way_Lencois.jpg',
-      credit: 'Ignacio Fernández',
-      alt: 'The bright arch of the Milky Way over a dark lagoon surrounded by white sand dunes in Lençóis Maranhenses, Brazil.',
-      text: 'The Milky Way shines bright in the sky of Brazil, over the white sand dunes and dark lagoons of Lençóis Maranhenses National Park. The arch is an effect of the wide-angle lens, framed to match the curve of the lagoon.'
+      title: 'Supermoon Before Star Cluster', date: '2026-11-30T05:05:00Z',
+      link: 'https://science.nasa.gov/image-article/apod-2026-november-30-supermoon-before-star-cluster/',
+      img: 'https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/BeaverMoon_Keolin_3200.jpg',
+      credit: 'Zubuyer Kaolin',
+      alt: 'A cluster of bright blue stars in the top half of the frame, with a nearly full Moon to the lower right.',
+      text: 'The Moon passes close to the Pleiades star cluster, photographed from Dhaka, Bangladesh. The image is a composite, with earlier exposures added to bring out the blue glow of the stars.'
     };
     const SNAP_CREW = [
       ['Zhu Yangzhu', 'China', 'CMSA', 'Shenzhou 23', false, 1779628116],
-      ['Zhang Zhiyuan', 'China', 'CMSA', 'Shenzhou 23', false, 1779628116],
-      ['Lai Ka-ying', 'China', 'CMSA', 'Shenzhou 23', false, 1779628116],
+      ['Tang Hongbo', 'China', 'CMSA', 'Shenzhou 24', false, 1795565932],
+      ['Wu Yi', 'China', 'CMSA', 'Shenzhou 24', false, 1795565932],
       ['Pyotr Dubrov', 'Russia', 'Roscosmos', 'Soyuz MS-29', true, 1784040463],
       ['Anna Kikina', 'Russia', 'Roscosmos', 'Soyuz MS-29', true, 1784040463],
       ['Anil Menon', 'United States', 'NASA', 'Soyuz MS-29', true, 1784040463],
@@ -989,7 +982,7 @@
         const [name, net, prec, status, who, where] = list[i];
         const [rocket, mission] = name.includes(' | ') ? name.split(' | ') : [name, ''];
         const secret = !mission || /unknown payload/i.test(mission);
-        $('launch-name').textContent = secret ? `${rocket} · classified payload` : mission;
+        $('launch-name').textContent = secret ? `${rocket} · payload not announced` : mission;
         $('launch-status').textContent = status ? ` · ${status}` : '';
         $('launch-tip').textContent = `${secret ? 'Rocket' : rocket} by ${who}, from ${where}.`;
         const t = Date.parse(net), left = t - now;
