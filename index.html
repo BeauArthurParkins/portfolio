@@ -393,7 +393,7 @@
         <p>Born and raised in London. I care about the technology that's moving space travel forward, and about orbital mechanics. Right now I'm working towards a good grade in Edexcel GCSE Astronomy.</p>
         <div class="stats">
           <div class="stat"><b id="age">14</b><span>Years old</span></div>
-          <div class="stat"><b>8</b><span>Projects and counting</span></div>
+          <div class="stat"><b>9</b><span>Projects and counting</span></div>
         </div>
         <dl class="catalog">
           <dt>Object</dt><dd>TON 618, ultramassive black hole</dd>
@@ -603,6 +603,54 @@
         <dl class="catalog">
           <dt>Object</dt><dd>Two-tone treaty world (imagined)</dd>
           <dt>Inspired by</dt><dd>Robert Axelrod's 1980 tournaments</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section data-stop="fischer">
+      <div class="panel">
+        <p class="eyebrow">Passion project · Essay</p>
+        <h2>Fischer Is King</h2>
+        <p><em>The Unfortunate Downfall Of The World's Greatest Chess Player.</em> An illustrated essay about Bobby Fischer, my favourite chess player: how he rose, what went on in his mind, why he ended up alone, and whether he was really smarter than Einstein.</p>
+        <div class="stats stats-3">
+          <div class="stat"><b>16</b><span>Pages</span></div>
+          <div class="stat"><b>2785</b><span>Fischer's rating in 1972</span></div>
+          <div class="stat"><b>64</b><span>Squares, and years lived</span></div>
+        </div>
+        <div class="contact-row">
+          <button class="btn btn-accent" id="fk-open" type="button">Read the essay</button>
+          <a class="link" href="fischer-is-king.pdf" target="_blank" rel="noopener">Open full PDF ↗</a>
+        </div>
+        <div class="reader" id="fk-reader" hidden>
+          <div class="reader-bar">
+            <button class="btn" id="fk-prev" type="button" aria-label="Previous page">←</button>
+            <label class="reader-page"><span class="sr">Page</span><input id="fk-num" type="number" min="1" max="16" value="1" inputmode="numeric"> / <span id="fk-total">16</span></label>
+            <button class="btn" id="fk-next" type="button" aria-label="Next page">→</button>
+            <select id="fk-chapter" aria-label="Jump to chapter">
+              <option value="1">Cover</option>
+              <option value="2">Introduction</option>
+              <option value="4">Why “greatest”?</option>
+              <option value="5">The prodigy</option>
+              <option value="6">The Game of the Century</option>
+              <option value="7">Beating the Soviets</option>
+              <option value="8">Reykjavík, 1972</option>
+              <option value="9">After the crown</option>
+              <option value="10">Inside his mind</option>
+              <option value="11">What caused the downfall?</option>
+              <option value="12">Alone</option>
+              <option value="13">Smarter than Einstein?</option>
+              <option value="14">The man and his gifts</option>
+              <option value="15">Verdict</option>
+              <option value="16">Sources</option>
+            </select>
+          </div>
+          <div class="reader-stage" id="fk-stage" tabindex="0" aria-label="Essay page, use arrow keys to turn" style="aspect-ratio: 210 / 297;">
+            <canvas id="fk-canvas"></canvas>
+            <p class="reader-status" id="fk-status">Loading the essay (2 MB)…</p>
+          </div>
+        </div>
+        <dl class="catalog">
+          <dt>Object</dt><dd>Chessboard-blue world (imagined)</dd>
         </dl>
       </div>
     </section>
@@ -1164,6 +1212,7 @@
   }
   setupReader('read', 'everything-nuclear.pdf', 'reader');
   setupReader('ton', 'ton-618.pdf', 'ton-reader');
+  setupReader('fk', 'fischer-is-king.pdf', 'fk-reader');
 
   /* ---------- copy email ---------- */
   const copyBtn = document.getElementById('copy');
@@ -1478,6 +1527,9 @@
   // Trust Tribes: banded in the cooperators' blue and the saints' gold
   const W10 = new THREE.Vector3(10, 22, -325);
   addWorld(W10, 7.5, 0, 0x1d3550, 0x5a9bff, 0xf4cf62, 0x3fd6c0, false);
+  // Fischer Is King: banded in chessboard blues and ivory white
+  const W11 = new THREE.Vector3(-95, -10, -335);
+  addWorld(W11, 7.5, 0, 0x17364a, 0xe6eef3, 0x8fa9b8, 0x9cc9e6, false);
   const W5 = new THREE.Vector3(80, -6, -415);
   addWorld(W5, 7, 1, 0x0d1a2e, 0x1f3550, 0x3ad6ff, 0x6fd9ff, false);
   const W4 = new THREE.Vector3(-65, -16, -470);
@@ -1494,12 +1546,14 @@
     { obj: W8, r: 10, side: 1.0, up: 0.15, dist: 3.0 },                                  // Lights Out Delivery
     { obj: W9, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                  // Petri Selection
     { obj: W10, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Trust Tribes
+    { obj: W11, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Fischer Is King
     { obj: W2, r: 8.5, side: 1.0, up: 0.15, dist: 3.2 },
     { obj: W3, r: 10, side: 1.0, up: 0.3, dist: 3.0 },
     { obj: W12, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                // education
     { obj: W13, r: 9, side: 1.0, up: 0.25, dist: 3.0 },                                 // work experience and skills
     { obj: W5, r: 9.5, side: 1.0, up: 0.2, dist: 3.1 },                                 // lectures
-    { obj: W4, r: 12, side: 1.0, up: 0.2, dist: 3.0 },                                  // YouTube channel    { obj: new THREE.Vector3(0, 0, -230), r: 200, side: 0.4, up: 0.35, dist: 1.6 },     // contact: pull back over the whole route
+    { obj: W4, r: 12, side: 1.0, up: 0.2, dist: 3.0 },                                  // YouTube channel
+    { obj: new THREE.Vector3(0, 0, -230), r: 200, side: 0.4, up: 0.35, dist: 1.6 },     // contact: pull back over the whole route
   ];
   const sections = [...document.querySelectorAll('section[data-stop]')];
   function stopPose(s, narrow) {
