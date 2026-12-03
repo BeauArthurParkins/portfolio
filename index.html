@@ -393,7 +393,7 @@
         <p>Born and raised in London. I care about the technology that's moving space travel forward, and about orbital mechanics. Right now I'm working towards a good grade in Edexcel GCSE Astronomy.</p>
         <div class="stats">
           <div class="stat"><b id="age">14</b><span>Years old</span></div>
-          <div class="stat"><b>9</b><span>Projects and counting</span></div>
+          <div class="stat"><b>10</b><span>Projects and counting</span></div>
         </div>
         <dl class="catalog">
           <dt>Object</dt><dd>TON 618, ultramassive black hole</dd>
@@ -651,6 +651,28 @@
         </div>
         <dl class="catalog">
           <dt>Object</dt><dd>Chessboard-blue world (imagined)</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section data-stop="coach">
+      <div class="panel">
+        <p class="eyebrow">Passion project · Web app</p>
+        <h2>Fischer Coach</h2>
+        <p>A free chess coach. Play a bot at any strength you like, then a made-up coach inspired by Bobby Fischer goes through the game with you move by move, explaining what went right, what went wrong and what you should have played instead.</p>
+        <ul class="features">
+          <li><b>A real engine.</b> Stockfish runs right in the browser, and a slider sets the bot anywhere from <code>400</code> to <code>2800</code> Elo. Near the top it opens like Fischer did, with 1.e4 and the Najdorf.</li>
+          <li><b>Twelve move badges.</b> From Brilliant <code>!!</code> to Blunder <code>??</code>, each move is judged by how much it changed your winning chances.</li>
+          <li><b>Game history.</b> Every game is saved with an accuracy score and a short summary that's written differently each time, and you can review any of them again.</li>
+          <li><b>Try the Game of the Century.</b> The coach can review Fischer's famous 1956 win, played when he was 13, and it picks out 11…Na4 as brilliant.</li>
+        </ul>
+        <div class="contact-row">
+          <a class="btn btn-accent" href="https://beauarthurparkins.github.io/portfolio/fischer-coach/" target="_blank" rel="noopener">Play it ↗</a>
+          <span class="tag">Chess · Stockfish</span>
+        </div>
+        <dl class="catalog">
+          <dt>Object</dt><dd>Checkered ice moon (imagined)</dd>
+          <dt>Built with</dt><dd>Stockfish 10 (GPL) and chess.js</dd>
         </dl>
       </div>
     </section>
@@ -1530,6 +1552,9 @@
   // Fischer Is King: banded in chessboard blues and ivory white
   const W11 = new THREE.Vector3(-95, -10, -335);
   addWorld(W11, 7.5, 0, 0x17364a, 0xe6eef3, 0x8fa9b8, 0x9cc9e6, false);
+  // Fischer Coach: an icy moon in the board colours
+  const W14 = new THREE.Vector3(-120, 12, -362);
+  addWorld(W14, 6, 1, 0x7d9bb0, 0xe9eff3, 0x17364a, 0xd8e8f2, false);
   const W5 = new THREE.Vector3(80, -6, -415);
   addWorld(W5, 7, 1, 0x0d1a2e, 0x1f3550, 0x3ad6ff, 0x6fd9ff, false);
   const W4 = new THREE.Vector3(-65, -16, -470);
@@ -1547,6 +1572,7 @@
     { obj: W9, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                  // Petri Selection
     { obj: W10, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Trust Tribes
     { obj: W11, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Fischer Is King
+    { obj: W14, r: 8.5, side: 1.0, up: 0.25, dist: 3.0 },                                // Fischer Coach
     { obj: W2, r: 8.5, side: 1.0, up: 0.15, dist: 3.2 },
     { obj: W3, r: 10, side: 1.0, up: 0.3, dist: 3.0 },
     { obj: W12, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                // education
