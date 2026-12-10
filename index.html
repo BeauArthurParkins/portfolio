@@ -393,7 +393,7 @@
         <p>Born and raised in London. I care about the technology that's moving space travel forward, and about orbital mechanics. Right now I'm working towards a good grade in Edexcel GCSE Astronomy.</p>
         <div class="stats">
           <div class="stat"><b id="age">14</b><span>Years old</span></div>
-          <div class="stat"><b>10</b><span>Projects and counting</span></div>
+          <div class="stat"><b>11</b><span>Projects and counting</span></div>
         </div>
         <dl class="catalog">
           <dt>Object</dt><dd>TON 618, ultramassive black hole</dd>
@@ -673,6 +673,28 @@
         <dl class="catalog">
           <dt>Object</dt><dd>Checkered ice moon (imagined)</dd>
           <dt>Built with</dt><dd>Stockfish 10 (GPL) and chess.js</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section data-stop="gnn">
+      <div class="panel">
+        <p class="eyebrow">Passion project · AI broadcast</p>
+        <h2>GNN: Galactic News Network</h2>
+        <p>An automated live TV news programme. Press play and a roughly nine-minute bulletin of real news runs by itself, read by four presenters who hand over to each other and banter like a real newsroom.</p>
+        <ul class="features">
+          <li><b>Four presenters, four voices.</b> Orion Vance anchors world news, politics and money, Professor Nova covers space and science, Blaze Kortex does sport and games, and Glitter brings showbiz, good news and the weather.</li>
+          <li><b>A working studio.</b> Camera cuts, two-shots, name straps, story graphics, captions, a scrolling ticker and theme music generated for each segment.</li>
+          <li><b>Written fresh every morning.</b> At 6:39am an AI news agent researches the day's real news, checks it against its sources and writes the whole script. The bulletin is saved to the app's database, and the player performs it with text-to-speech, live graphics and music.</li>
+          <li><b>Checkable.</b> A rundown of chapters gives a source link for every story, and an archive keeps the last 14 days of bulletins. It can also be installed as a desktop app.</li>
+        </ul>
+        <div class="contact-row">
+          <span class="tag">AI · Automation · Broadcast</span>
+          <span class="tag">Not public yet</span>
+        </div>
+        <dl class="catalog">
+          <dt>Object</dt><dd>Broadcast-red relay world (imagined)</dd>
+          <dt>Built</dt><dd>December 2026, with Claude</dd>
         </dl>
       </div>
     </section>
@@ -1559,6 +1581,9 @@
   // Fischer Coach: an icy moon in the board colours
   const W14 = new THREE.Vector3(-120, 12, -362);
   addWorld(W14, 6, 1, 0x7d9bb0, 0xe9eff3, 0x17364a, 0xd8e8f2, false);
+  // GNN: a broadcast world in studio red and night blue
+  const W15 = new THREE.Vector3(-60, 30, -385);
+  addWorld(W15, 7, 0, 0x7a1420, 0xd63a3a, 0x0e2a5a, 0xff6a5a, false);
   const W5 = new THREE.Vector3(80, -6, -415);
   addWorld(W5, 7, 1, 0x0d1a2e, 0x1f3550, 0x3ad6ff, 0x6fd9ff, false);
   const W4 = new THREE.Vector3(-65, -16, -470);
@@ -1577,6 +1602,7 @@
     { obj: W10, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Trust Tribes
     { obj: W11, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Fischer Is King
     { obj: W14, r: 8.5, side: 1.0, up: 0.25, dist: 3.0 },                                // Fischer Coach
+    { obj: W15, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                 // GNN
     { obj: W2, r: 8.5, side: 1.0, up: 0.15, dist: 3.2 },
     { obj: W3, r: 10, side: 1.0, up: 0.3, dist: 3.0 },
     { obj: W12, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                // education
