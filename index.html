@@ -393,7 +393,7 @@
         <p>Born and raised in London. I care about the technology that's moving space travel forward, and about orbital mechanics. Right now I'm working towards a good grade in Edexcel GCSE Astronomy.</p>
         <div class="stats">
           <div class="stat"><b id="age">14</b><span>Years old</span></div>
-          <div class="stat"><b>11</b><span>Projects and counting</span></div>
+          <div class="stat"><b>12</b><span>Projects and counting</span></div>
         </div>
         <dl class="catalog">
           <dt>Object</dt><dd>TON 618, ultramassive black hole</dd>
@@ -695,6 +695,53 @@
         <dl class="catalog">
           <dt>Object</dt><dd>Broadcast-red relay world (imagined)</dd>
           <dt>Built</dt><dd>December 2026, with Claude</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section data-stop="heisenberg">
+      <div class="panel">
+        <p class="eyebrow">Passion project · Essay</p>
+        <h2>Becoming Heisenberg</h2>
+        <p><em>The Fall of Walter White in Arguably the Best Show in the World.</em> An illustrated essay about how <em>Breaking Bad</em> turns a quiet chemistry teacher into a villain, one choice at a time: the point of no return, how colour and costume tell the story, why viewers kept rooting for him, and the truth he finally admits.</p>
+        <div class="stats stats-3">
+          <div class="stat"><b>15</b><span>Pages</span></div>
+          <div class="stat"><b>62</b><span>Episodes traced</span></div>
+          <div class="stat"><b>10</b><span>Chapters</span></div>
+        </div>
+        <div class="contact-row">
+          <button class="btn btn-accent" id="bh-open" type="button">Read the essay</button>
+          <a class="link" href="becoming-heisenberg.pdf" target="_blank" rel="noopener">Open full PDF ↗</a>
+        </div>
+        <div class="reader" id="bh-reader" hidden>
+          <div class="reader-bar">
+            <button class="btn" id="bh-prev" type="button" aria-label="Previous page">←</button>
+            <label class="reader-page"><span class="sr">Page</span><input id="bh-num" type="number" min="1" max="15" value="1" inputmode="numeric"> / <span id="bh-total">15</span></label>
+            <button class="btn" id="bh-next" type="button" aria-label="Next page">→</button>
+            <select id="bh-chapter" aria-label="Jump to chapter">
+              <option value="1">Cover</option>
+              <option value="2">Introduction</option>
+              <option value="4">Who Walter White was</option>
+              <option value="5">The first step</option>
+              <option value="6">Heisenberg is born</option>
+              <option value="7">The point of no return</option>
+              <option value="8">The descent, season by season</option>
+              <option value="9">Colour tells the story</option>
+              <option value="10">Pride, not money</option>
+              <option value="11">The people around him</option>
+              <option value="12">Why we kept rooting for him</option>
+              <option value="13">The truth</option>
+              <option value="14">Verdict</option>
+              <option value="15">Sources</option>
+            </select>
+          </div>
+          <div class="reader-stage" id="bh-stage" tabindex="0" aria-label="Essay page, use arrow keys to turn" style="aspect-ratio: 210 / 297;">
+            <canvas id="bh-canvas"></canvas>
+            <p class="reader-status" id="bh-status">Loading the essay…</p>
+          </div>
+        </div>
+        <dl class="catalog">
+          <dt>Object</dt><dd>Desert-gold world at sunset (imagined)</dd>
         </dl>
       </div>
     </section>
@@ -1261,6 +1308,7 @@
   setupReader('read', 'everything-nuclear.pdf', 'reader');
   setupReader('ton', 'ton-618.pdf', 'ton-reader');
   setupReader('fk', 'fischer-is-king.pdf', 'fk-reader');
+  setupReader('bh', 'becoming-heisenberg.pdf', 'bh-reader');
 
   /* ---------- copy email ---------- */
   const copyBtn = document.getElementById('copy');
@@ -1584,6 +1632,9 @@
   // GNN: a broadcast world in studio red and night blue
   const W15 = new THREE.Vector3(-60, 30, -385);
   addWorld(W15, 7, 0, 0x7a1420, 0xd63a3a, 0x0e2a5a, 0xff6a5a, false);
+  // Becoming Heisenberg: a desert world in sunset gold and dark green
+  const W16 = new THREE.Vector3(105, 18, -395);
+  addWorld(W16, 7.5, 0, 0x163a26, 0xc9a25c, 0xe0ac1f, 0xf6d27a, false);
   const W5 = new THREE.Vector3(80, -6, -415);
   addWorld(W5, 7, 1, 0x0d1a2e, 0x1f3550, 0x3ad6ff, 0x6fd9ff, false);
   const W4 = new THREE.Vector3(-65, -16, -470);
@@ -1603,6 +1654,7 @@
     { obj: W11, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Fischer Is King
     { obj: W14, r: 8.5, side: 1.0, up: 0.25, dist: 3.0 },                                // Fischer Coach
     { obj: W15, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                 // GNN
+    { obj: W16, r: 10, side: 1.0, up: 0.2, dist: 3.0 },                                  // Becoming Heisenberg
     { obj: W2, r: 8.5, side: 1.0, up: 0.15, dist: 3.2 },
     { obj: W3, r: 10, side: 1.0, up: 0.3, dist: 3.0 },
     { obj: W12, r: 9.5, side: 1.0, up: 0.2, dist: 3.0 },                                // education
